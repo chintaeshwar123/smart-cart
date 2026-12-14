@@ -1,0 +1,5 @@
+Flask>=3.0,<4
+Flask-Mail>=0.10,<1
+mysql-connector-python>=9,<10
+razorpay>=1.4,<2
+python-dotenv>=1,<2
