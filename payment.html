@@ -1,0 +1,135 @@
+{% extends "welcome.html" %} {% block title %}Payment{% endblock %} {% block
+content %}
+<div class="container">
+  ```
+  <!-- LEFT SIDE -->
+  <div class="left">
+    <h2>Order Summary</h2>
+    <p><strong>Name:</strong> {{ name }}</p>
+    <p><strong>Email:</strong> {{ user_email }}</p>
+    <p><strong>Total Amount:</strong></p>
+    <h3 class="amount">₹{{ amount // 100 }}</h3>
+    <p class="note">You will be redirected to secure payment gateway.</p>
+  </div>
+  <!-- RIGHT SIDE -->
+  <div class="right">
+    <h2>Proceed to Payment</h2>
+    <!-- 🔥 Custom Pay Button -->
+    <button id="pay-btn" class="razorpay-payment-button">Pay Now</button>
+    <!-- 🔥 Hidden Form -->
+    <form
+      id="payment-form"
+      action="{{ url_for('payment_success') }}"
+      method="POST"
+    >
+      <input type="hidden" name="razorpay_order_id" id="razorpay_order_id" />
+      <input
+        type="hidden"
+        name="razorpay_payment_id"
+        id="razorpay_payment_id"
+      />
+      <input type="hidden" name="razorpay_signature" id="razorpay_signature" />
+    </form>
+  </div>
+  ```
+</div>
+<!-- 🔥 Razorpay Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  var options = {
+    key: "{{ key_id }}",
+    amount: "{{ amount }}",
+    currency: "INR",
+    name: "My Ecom",
+    description: "Secure Payment",
+    order_id: "{{ order_id }}",
+    handler: function (response) {
+      // ✅ Fill hidden inputs
+      document.getElementById("razorpay_payment_id").value =
+        response.razorpay_payment_id;
+      document.getElementById("razorpay_order_id").value =
+        response.razorpay_order_id;
+      document.getElementById("razorpay_signature").value =
+        response.razorpay_signature;
+      // ✅ Submit form to Flask
+      document.getElementById("payment-form").submit();
+    },
+    prefill: {
+      name: "{{ name }}",
+      email: "{{ user_email }}",
+    },
+    theme: {
+      color: "#3399cc",
+    },
+  };
+  var rzp = new Razorpay(options);
+  document.getElementById("pay-btn").onclick = function (e) {
+    rzp.open();
+    e.preventDefault();
+  };
+</script>
+<!-- 🔥 STYLES -->
+<style>
+  .container {
+    display: flex;
+    gap: 50px;
+    padding: 40px;
+    background: #d4ebeb;
+  }
+  /* LEFT SIDE */
+  .left {
+    width: 50%;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  .amount {
+    color: green;
+    font-size: 28px;
+    margin-top: 10px;
+  }
+  .note {
+    margin-top: 20px;
+    color: gray;
+  }
+  /* RIGHT SIDE */
+  .right {
+    width: 50%;
+    background: aliceblue;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+  }
+  /* BUTTON STYLE */
+  .razorpay-payment-button {
+    background: green;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .razorpay-payment-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 5px limegreen;
+  }
+</style>
+<div style="text-align: center; margin-top: 20px">
+  <a
+    href="{{ url_for('user_dashboard') }}"
+    style="
+      text-decoration: none;
+      background-color: #4caf50;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      display: inline-block;
+    "
+  >
+    ⬅ Back to Dashboard
+  </a>
+</div>
+{% endblock %}

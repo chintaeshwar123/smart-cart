@@ -1,0 +1,94 @@
+{% extends "welcome.html" %}
+{% block title %}User Dashboard{% endblock %}
+{% block content %}
+<div style="position:absolute; top:20px; right:30px; display:flex; gap:10px; alignitems:center;">
+    <!-- CART BUTTON -->
+    <a href="{{ url_for('view_cart') }}" style="
+ background: linear-gradient(45deg, orange, gold);
+ color: black;
+ padding: 8px 15px;
+ border-radius: 20px;
+ text-decoration: none;
+ font-weight: bold;
+ box-shadow: 0 0 8px rgba(255,165,0,0.7);
+ transition: 0.3s;
+ " onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+        🛒({{ session.get('cart', {})|length }})
+    </a>
+    <form action="{{ url_for('logout') }}" method="post">
+        <button style="background:red; color:white; padding:8px 15px; border:none;
+border-radius:5px;">
+            Logout
+        </button>
+    </form>
+</div>
+<h2>Welcome {{ name }}</h2>
+<!-- 🔍 SEARCH + FILTER -->
+<form method="get" style="text-align:center; margin:20px;">
+    <input type="text" name="search" placeholder="Search by product name"
+        style="padding:8px; width:200px; border-radius:5px; border:1px solid gray;">
+    <select name="category" style="padding:8px; border-radius:5px;">
+        <option value="">All Categories</option>
+        <option value="mobiles">mobiles</option>
+        <option value="tv's">tv's</option>
+        <option value="laptops">laptops</option>
+        <option value="mens watches">mens watches</option>
+        <option value="Ac">Ac</option>
+    </select>
+    <button type="submit" style="padding:8px 15px; background:rgb(44, 34, 235); color:white; border:none;
+border-radius:5px;">
+        Search
+    </button>
+</form>
+<!-- 🔥 PRODUCT GRID -->
+<div class="grid-container">
+    {% for p in products %}
+    <div class="card">
+        <a href="{{ url_for('product_page', product_id=p.id) }}">
+            <img src="{{ url_for('static', filename=p.image) }}">
+            <h3>{{ p.name }}</h3>
+            <p>₹ {{ p.price }}</p>
+            <p>{{ p.category }}</p>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+<style>
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+        padding: 20px;
+        background-color: rgb(66, 177, 158);
+    }
+
+    .card {
+        background: rgb(199, 233, 232);
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+    }
+
+    .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: contain;
+    }
+
+    /* 🔥 FIX */
+    .card a {
+        text-decoration: none;
+        color: black;
+    }
+
+    .card a:visited {
+        color: black;
+    }
+</style>
+{% endblock %}

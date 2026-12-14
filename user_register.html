@@ -1,0 +1,49 @@
+{% extends "welcome.html" %}
+
+{% block title %}User registration{% endblock %}
+
+{% block content %}
+
+<div style="display:flex; justify-content:center; align-items:center; height:80vh;">
+
+    <div style="
+        background-color:white;
+        padding:30px;
+        border-radius:10px;
+        width:350px;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+        text-align:center;
+    ">
+
+        <h2>Register</h2>
+
+        
+        <p style="color:red;">{{ msg }}</p>
+        
+
+        <form action="{{ url_for('user_register') }}" method="post">
+
+            <input type="text" name="u_n" placeholder="Username" required
+                   style="width:90%; padding:8px; margin:10px;"><br>
+
+            <input type="password" name="pn" placeholder="Password" required
+                   style="width:90%; padding:8px; margin:10px;"><br>
+
+            <input type="text" name="pf_n" placeholder="Profile Name" required
+                   style="width:90%; padding:8px; margin:10px;"><br>
+
+            <input type="email" name="eml" placeholder="Email" required
+                   style="width:90%; padding:8px; margin:10px;"><br>
+
+            <button type="submit"
+                    style="background-color:green; color:white; padding:8px 15px; border:none; border-radius:5px;">
+                Register
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

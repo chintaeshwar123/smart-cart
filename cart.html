@@ -1,0 +1,75 @@
+{% extends "welcome.html" %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<h2 style="text-align:center;">🛒 Your Cart</h2>
+{% if cart_items %}
+<table border="1" cellpadding="10" style="margin:auto;">
+    <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Qty</th>
+        <th>Total</th>
+        <th>Action</th>
+    </tr>
+    {% for item in cart_items %}
+    <tr>
+        <td>
+            <img src="{{ url_for('static', filename=item.image) }}" width="80">
+        </td>
+        <td>{{ item.name }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.total }}</td>
+        <td>
+            <a href="{{ url_for('remove_from_cart', product_id=item.id) }}">
+                Remove
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<h3 style="text-align:center;">Total: ₹{{ total_price }}</h3>
+{% else %}
+<p style="text-align:center;">Cart is empty</p>
+{% endif %}
+<div style="text-align:center; margin-top:20px;">
+    <a href="{{ url_for('user_dashboard') }}" style="
+ text-decoration:none;
+ background-color:#4CAF50;
+ color:white;
+ padding:10px 20px;
+ border-radius:5px;
+ display:inline-block;
+ ">
+        ⬅ Continue Shopping
+    </a>
+</div>
+
+{% if cart_items %}
+<table border="1" cellpadding="10" style="margin:auto;">
+    <!-- table code -->
+</table>
+
+<h3 style="text-align:center;">Total: ₹{{ total_price }}</h3>
+
+<!-- <EMpty CART BUTTON -->
+<div style="text-align:center; margin-top:10px;">
+    <a href="{{ url_for('empty_cart') }}"
+       onclick="return confirm('Clear entire cart?')"
+       style="
+        text-decoration:none;
+        background-color:#f44336;
+        color:white;
+        padding:10px 20px;
+        border-radius:5px;
+        display:inline-block;
+       ">
+        🗑 Empty Cart
+    </a>
+</div>
+
+{% else %}
+<p style="text-align:center;">Cart is empty</p>
+{% endif %}
+{% endblock %}
